@@ -1,0 +1,12 @@
+{
+  "companies": [
+    {
+      "name": "adobe",
+      "match_index": 2
+    },
+    {
+      "name": "databricks",
+      "match_index": 0
+    }
+  ]
+}

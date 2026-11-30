@@ -145,7 +145,7 @@ def remove_previously_seen_jobs(
 
 
 def send_discord_notification(message: str) -> bool:
-    if not any(line.startswith("- ") for line in message.splitlines()):
+    if not message.strip():
         return True
     webhook_url = get_discord_webhook_url()
     if not webhook_url:
@@ -224,7 +224,16 @@ def main() -> None:
         new_response, notification_response, pending_jobs = (
             remove_previously_seen_jobs(response, database)
         )
-        if pending_jobs and send_discord_notification(notification_response):
+        notification_message = notification_response
+        if not pending_jobs:
+            no_jobs_message = "No new matching job links were found this run."
+            notification_message = (
+                f"{no_jobs_message}\n\n{notification_response.strip()}"
+                if notification_response.strip()
+                else no_jobs_message
+            )
+
+        if send_discord_notification(notification_message) and pending_jobs:
             database.executemany(
                 """
                 UPDATE seen_jobs SET notified = 1
@@ -232,8 +241,6 @@ def main() -> None:
                 """,
                 pending_jobs,
             )
-        elif not pending_jobs:
-            print("No new job links to notify.", file=sys.stderr)
         print(new_response, end="")
 
 

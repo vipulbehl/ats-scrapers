@@ -40,7 +40,7 @@ def get_swe_search_response() -> str:
     result = subprocess.run(
         [sys.executable, str(script_path)],
         check=True,
-        capture_output=True,
+        stdout=subprocess.PIPE,
         text=True,
     )
     return result.stdout
@@ -224,16 +224,7 @@ def main() -> None:
         new_response, notification_response, pending_jobs = (
             remove_previously_seen_jobs(response, database)
         )
-        notification_message = notification_response
-        if not pending_jobs:
-            no_jobs_message = "No new matching job links were found this run."
-            notification_message = (
-                f"{no_jobs_message}\n\n{notification_response.strip()}"
-                if notification_response.strip()
-                else no_jobs_message
-            )
-
-        if send_discord_notification(notification_message) and pending_jobs:
+        if pending_jobs and send_discord_notification(notification_response):
             database.executemany(
                 """
                 UPDATE seen_jobs SET notified = 1

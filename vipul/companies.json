@@ -7,6 +7,19 @@
     {
       "name": "databricks",
       "match_index": 0
+    },
+    {
+      "name": "microsoft",
+      "match_index": 0
+    },
+    {
+      "name": "expedia",
+      "match_index": 0
+    },
+    {
+      "name": "flipkart",
+      "match_index": 0,
+      "turbohire_org_id": "4d757ba0-3d57-448a-b82c-238ed87ac90f"
     }
   ]
 }
